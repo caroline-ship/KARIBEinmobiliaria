@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NidoCálido – Arriendos & Ventas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange:    #E8651A;
+      --orange-lt: #F4892A;
+      --amber:     #F5A623;
+      --yellow:    #F7C948;
+      --brown:     #7B4B2A;
+      --brown-dk:  #4A2B10;
+      --cream:     #FFF8F0;
+      --white:     #FFFFFF;
+      --text:      #3A1F08;
+      --muted:     #A07550;
+      --card-bg:   #FFFAF4;
+      --shadow:    0 8px 32px rgba(122,75,42,.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 2px solid var(--amber);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      height: 68px;
+      box-shadow: 0 2px 16px rgba(232,101,26,.12);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900; font-size: 1.7rem;
+      color: var(--orange);
+      letter-spacing: -0.5px;
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .nav-logo span { color: var(--brown); }
+    .nav-links {
+      display: flex; gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-weight: 600; font-size: .95rem;
+      color: var(--brown);
+      text-decoration: none;
+      padding: .3rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--orange);
+      border-color: var(--orange);
+    }
+    .btn-login {
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700; font-size: .9rem;
+      border: none; border-radius: 8px;
+      padding: .55rem 1.4rem;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      box-shadow: 0 3px 10px rgba(232,101,26,.3);
+    }
+    .btn-login:hover { background: var(--brown); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--brown-dk) 0%, var(--brown) 40%, var(--orange) 75%, var(--amber) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 5rem 1rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,.25);
+    }
+    .hero p {
+      font-size: 1.15rem; font-weight: 300;
+      opacity: .9; max-width: 540px; margin: 0 auto 2rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero-btns button {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700; font-size: 1rem;
+      border-radius: 10px; padding: .75rem 2rem;
+      cursor: pointer; border: 2px solid transparent;
+      transition: all .2s;
+    }
+    .btn-primary {
+      background: var(--yellow); color: var(--brown-dk);
+      border-color: var(--yellow);
+    }
+    .btn-primary:hover { background: var(--white); border-color: var(--white); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border-color: rgba(255,255,255,.6);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.12); }
+
+    /* ── SECTION TABS ── */
+    .tabs {
+      display: flex; justify-content: center;
+      gap: .5rem;
+      padding: 2.5rem 1rem 1rem;
+      background: var(--cream);
+    }
+    .tab-btn {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700; font-size: 1rem;
+      padding: .65rem 2rem;
+      border-radius: 50px;
+      border: 2px solid var(--orange);
+      background: transparent; color: var(--orange);
+      cursor: pointer; transition: all .2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--orange); color: var(--white);
+    }
+
+    /* ── SECTIONS ── */
+    .section { display: none; padding: 2rem 1rem 4rem; max-width: 1200px; margin: 0 auto; }
+    .section.active { display: block; animation: fadeIn .4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 1.8rem;
+      text-align: center;
+    }
+    .section-title span { color: var(--orange); }
+
+    /* ── CARDS GRID ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s;
+      border: 1px solid rgba(245,166,35,.2);
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(122,75,42,.22); }
+
+    .card-img {
+      width: 100%; height: 210px; object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #e8c87a, #c47a3a);
+    }
+    .card-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--orange); color: var(--white);
+      font-weight: 700; font-size: .75rem;
+      padding: .3rem .8rem; border-radius: 50px;
+      text-transform: uppercase; letter-spacing: .5px;
+    }
+    .card-img-wrap { position: relative; }
+
+    .card-body { padding: 1.2rem 1.4rem 1.4rem; }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--brown-dk); margin-bottom: .3rem;
+    }
+    .card-location {
+      font-size: .85rem; color: var(--muted);
+      margin-bottom: .9rem;
+      display: flex; align-items: center; gap: .3rem;
+    }
+    .card-features {
+      display: flex; gap: .8rem; flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .feat {
+      display: flex; align-items: center; gap: .3rem;
+      background: rgba(248,201,72,.18);
+      border-radius: 8px; padding: .3rem .7rem;
+      font-size: .82rem; font-weight: 600; color: var(--brown);
+    }
+    .feat svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: .5rem; padding-top: 1rem;
+      border-top: 1px solid rgba(245,166,35,.25);
+    }
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; font-weight: 700;
+      color: var(--orange);
+    }
+    .card-price small { font-size: .75rem; color: var(--muted); font-family: 'Nunito', sans-serif; font-weight: 400; }
+    .btn-ver {
+      background: var(--amber); color: var(--brown-dk);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700; font-size: .85rem;
+      border: none; border-radius: 8px; padding: .5rem 1.1rem;
+      cursor: pointer; transition: background .2s;
+    }
+    .btn-ver:hover { background: var(--orange); color: var(--white); }
+
+    /* ── NOSOTROS ── */
+    .nosotros-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      align-items: center;
+    }
+    @media (max-width: 700px) { .nosotros-wrap { grid-template-columns: 1fr; } }
+    .nosotros-img {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .nosotros-img img { width: 100%; display: block; }
+    .nosotros-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 900;
+      color: var(--brown-dk); margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .nosotros-text h2 span { color: var(--orange); }
+    .nosotros-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-size: .97rem; }
+    .stats {
+      display: flex; gap: 1.5rem; margin-top: 1.5rem; flex-wrap: wrap;
+    }
+    .stat-box {
+      background: linear-gradient(135deg, var(--orange), var(--amber));
+      color: var(--white); border-radius: 14px;
+      padding: 1rem 1.4rem; text-align: center; flex: 1; min-width: 90px;
+    }
+    .stat-box strong { display: block; font-size: 1.8rem; font-family: 'Playfair Display', serif; }
+    .stat-box span { font-size: .8rem; opacity: .9; }
+
+    /* ── PAYMENT MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(74,43,16,.6); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; animation: fadeIn .3s; }
+    .modal {
+      background: var(--white);
+      border-radius: 20px; padding: 2.5rem 2rem;
+      width: 90%; max-width: 440px;
+      box-shadow: 0 24px 64px rgba(74,43,16,.35);
+      position: relative;
+    }
+    .modal h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: var(--brown-dk); margin-bottom: .4rem;
+    }
+    .modal p.sub { color: var(--muted); font-size: .9rem; margin-bottom: 1.5rem; }
+    .modal label { display: block; font-weight: 600; font-size: .88rem; color: var(--brown); margin-bottom: .3rem; }
+    .modal input, .modal select {
+      width: 100%; padding: .65rem 1rem;
+      border: 1.5px solid rgba(245,166,35,.4);
+      border-radius: 10px; font-family: 'Nunito', sans-serif;
+      font-size: .95rem; color: var(--text); background: var(--cream);
+      margin-bottom: 1rem; outline: none;
+      transition: border-color .2s;
+    }
+    .modal input:focus, .modal select:focus { border-color: var(--orange); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-pay {
+      width: 100%; padding: .85rem;
+      background: linear-gradient(135deg, var(--orange), var(--amber));
+      color: var(--white); font-family: 'Nunito', sans-serif;
+      font-weight: 700; font-size: 1.05rem;
+      border: none; border-radius: 12px; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(232,101,26,.35);
+      transition: opacity .2s, transform .15s;
+      margin-top: .3rem;
+    }
+    .btn-pay:hover { opacity: .9; transform: translateY(-2px); }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1.2rem;
+      background: none; border: none; font-size: 1.5rem;
+      color: var(--muted); cursor: pointer;
+    }
+    .modal-close:hover { color: var(--orange); }
+
+    /* ── LOGIN MODAL ── */
+    .login-modal {
+      background: var(--white);
+      border-radius: 20px; padding: 2.5rem 2rem;
+      width: 90%; max-width: 380px;
+      box-shadow: 0 24px 64px rgba(74,43,16,.35);
+      position: relative;
+    }
+    .login-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900; color: var(--orange);
+      text-align: center; margin-bottom: .3rem;
+    }
+    .login-modal p.sub { text-align: center; margin-bottom: 1.5rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown-dk); color: rgba(255,248,240,.7);
+      text-align: center; padding: 2rem 1rem;
+      font-size: .88rem;
+    }
+    footer strong { color: var(--amber); }
+
+    /* ── STICKY PAY BANNER ── */
+    .pay-banner {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 90;
+    }
+    .btn-pay-float {
+      background: linear-gradient(135deg, var(--orange), var(--amber));
+      color: var(--white); font-family: 'Nunito', sans-serif;
+      font-weight: 700; font-size: .95rem;
+      border: none; border-radius: 50px; padding: .75rem 1.6rem;
+      cursor: pointer; box-shadow: 0 6px 24px rgba(232,101,26,.45);
+      display: flex; align-items: center; gap: .5rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-pay-float:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(232,101,26,.55); }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .card-features { gap: .5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav>
+  <div class="nav-logo">🏠 Nido<span>Cálido</span></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showTab('arriendo'); return false;" id="tab-link-arriendo" class="active">Arriendos</a></li>
+    <li><a href="#" onclick="showTab('ventas'); return false;" id="tab-link-ventas">Ventas</a></li>
+    <li><a href="#" onclick="showTab('nosotros'); return false;" id="tab-link-nosotros">Nosotros</a></li>
+  </ul>
+  <button class="btn-login" onclick="openLogin()">🔑 Iniciar Sesión</button>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <h1>Tu hogar ideal<br>te está esperando</h1>
+  <p>Encuentra casas y apartamentos en arriendo o venta con los mejores precios de la región.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="showTab('arriendo'); document.querySelector('.tabs').scrollIntoView({behavior:'smooth'})">Ver Arriendos</button>
+    <button class="btn-outline" onclick="showTab('ventas'); document.querySelector('.tabs').scrollIntoView({behavior:'smooth'})">Ver Ventas</button>
+  </div>
+</section>
+
+<!-- ══════════ TABS ══════════ -->
+<div class="tabs">
+  <button class="tab-btn active" id="tabBtn-arriendo" onclick="showTab('arriendo')">🏠 Arriendos</button>
+  <button class="tab-btn" id="tabBtn-ventas" onclick="showTab('ventas')">🏡 Ventas</button>
+  <button class="tab-btn" id="tabBtn-nosotros" onclick="showTab('nosotros')">ℹ️ Nosotros</button>
+</div>
+
+<!-- ══════════ SECTION: ARRIENDOS ══════════ -->
+<div class="section active" id="sec-arriendo">
+  <h2 class="section-title">Propiedades en <span>Arriendo</span></h2>
+  <div class="cards-grid">
+
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80" alt="Apartamento moderno"/>
+        <span class="card-badge">Arriendo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Apartamento Moderno Centro</div>
+        <div class="card-location">📍 Barranquilla, Atlántico</div>
+        <div class="card-features">
+          <span class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> 3 hab.</span>
+          <span class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6H5a2 2 0 0 0-2 2v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8a2 2 0 0 0-2-2h-4"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><line x1="3" y1="12" x2="3" y2="19"/><line x1="15" y1="12" x2="15" y2="19"/></svg> 2 baños</span>
+          <span class="feat">📐 85 m²</span>
+          <span class="feat">🚗 Garaje</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$1.800.000 <small>/mes</small></div>
+          <button class="btn-ver" onclick="openPayment('Apartamento Moderno Centro','$1.800.000')">Ver & Pagar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=600&q=80" alt="Casa familiar"/>
+        <span class="card-badge">Arriendo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Casa Familiar con Jardín</div>
+        <div class="card-location">📍 Soledad, Atlántico</div>
+        <div class="card-features">
+          <span class="feat">🛏 4 hab.</span>
+          <span class="feat">🚿 3 baños</span>
+          <span class="feat">📐 160 m²</span>
+          <span class="feat">🌳 Jardín</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$2.500.000 <small>/mes</small></div>
+          <button class="btn-ver" onclick="openPayment('Casa Familiar con Jardín','$2.500.000')">Ver & Pagar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=80" alt="Estudio"/>
+        <span class="card-badge">Arriendo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Estudio Ejecutivo Norte</div>
+        <div class="card-location">📍 Barranquilla Norte, Atlántico</div>
+        <div class="card-features">
+          <span class="feat">🛏 1 hab.</span>
+          <span class="feat">🚿 1 baño</span>
+          <span class="feat">📐 48 m²</span>
+          <span class="feat">🏊 Piscina</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$950.000 <small>/mes</small></div>
+          <button class="btn-ver" onclick="openPayment('Estudio Ejecutivo Norte','$950.000')">Ver & Pagar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Casa contemporánea"/>
+        <span class="card-badge">Arriendo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Casa Contemporánea Manga</div>
+        <div class="card-location">📍 Manga, Cartagena</div>
+        <div class="card-features">
+          <span class="feat">🛏 5 hab.</span>
+          <span class="feat">🚿 4 baños</span>
+          <span class="feat">📐 240 m²</span>
+          <span class="feat">🏊 Piscina</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$5.200.000 <small>/mes</small></div>
+          <button class="btn-ver" onclick="openPayment('Casa Contemporánea Manga','$5.200.000')">Ver & Pagar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Apto lujo"/>
+        <span class="card-badge">Arriendo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Apartamento Luxury Vista Mar</div>
+        <div class="card-location">📍 El Laguito, Cartagena</div>
+        <div class="card-features">
+          <span class="feat">🛏 3 hab.</span>
+          <span class="feat">🚿 3 baños</span>
+          <span class="feat">📐 130 m²</span>
+          <span class="feat">🌊 Vista mar</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$4.100.000 <small>/mes</small></div>
+          <button class="btn-ver" onclick="openPayment('Apartamento Luxury Vista Mar','$4.100.000')">Ver & Pagar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80" alt="Apto pequeño"/>
+        <span class="card-badge">Arriendo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Apartamento Cómodo El Prado</div>
+        <div class="card-location">📍 El Prado, Barranquilla</div>
+        <div class="card-features">
+          <span class="feat">🛏 2 hab.</span>
+          <span class="feat">🚿 1 baño</span>
+          <span class="feat">📐 65 m²</span>
+          <span class="feat">🔒 Vigilancia</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$1.200.000 <small>/mes</small></div>
+          <button class="btn-ver" onclick="openPayment('Apartamento Cómodo El Prado','$1.200.000')">Ver & Pagar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ SECTION: VENTAS ══════════ -->
+<div class="section" id="sec-ventas">
+  <h2 class="section-title">Propiedades en <span>Venta</span></h2>
+  <div class="cards-grid">
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80" alt="Casa residencial"/>
+        <span class="card-badge" style="background:var(--brown)">Venta</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Casa Residencial Villa Country</div>
+        <div class="card-location">📍 Villa Country, Barranquilla</div>
+        <div class="card-features">
+          <span class="feat">🛏 4 hab.</span>
+          <span class="feat">🚿 3 baños</span>
+          <span class="feat">📐 200 m²</span>
+          <span class="feat">🚗 2 garajes</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$680.000.000</div>
+          <button class="btn-ver">Ver detalles</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Casa moderna"/>
+        <span class="card-badge" style="background:var(--brown)">Venta</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Casa Moderna Ciudad Jardín</div>
+        <div class="card-location">📍 Ciudad Jardín, Barranquilla</div>
+        <div class="card-features">
+          <span class="feat">🛏 5 hab.</span>
+          <span class="feat">🚿 4 baños</span>
+          <span class="feat">📐 280 m²</span>
+          <span class="feat">🌳 Jardín</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$980.000.000</div>
+          <button class="btn-ver">Ver detalles</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1576941089067-2de3c901e126?w=600&q=80" alt="Casa playa"/>
+        <span class="card-badge" style="background:var(--brown)">Venta</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Finca Recreacional Sabanalarga</div>
+        <div class="card-location">📍 Sabanalarga, Atlántico</div>
+        <div class="card-features">
+          <span class="feat">🛏 6 hab.</span>
+          <span class="feat">🚿 5 baños</span>
+          <span class="feat">📐 500 m²</span>
+          <span class="feat">🏊 Piscina</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$1.400.000.000</div>
+          <button class="btn-ver">Ver detalles</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80" alt="Casa sencilla"/>
+        <span class="card-badge" style="background:var(--brown)">Venta</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Casa Popular Los Andes</div>
+        <div class="card-location">📍 Los Andes, Barranquilla</div>
+        <div class="card-features">
+          <span class="feat">🛏 3 hab.</span>
+          <span class="feat">🚿 2 baños</span>
+          <span class="feat">📐 90 m²</span>
+          <span class="feat">🔒 Conjunto</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$280.000.000</div>
+          <button class="btn-ver">Ver detalles</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80" alt="Apto nuevo"/>
+        <span class="card-badge" style="background:var(--brown)">Venta</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Apartamento Nuevo Riomar</div>
+        <div class="card-location">📍 Riomar, Barranquilla</div>
+        <div class="card-features">
+          <span class="feat">🛏 3 hab.</span>
+          <span class="feat">🚿 2 baños</span>
+          <span class="feat">📐 110 m²</span>
+          <span class="feat">🏋️ Gimnasio</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$450.000.000</div>
+          <button class="btn-ver">Ver detalles</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600&q=80" alt="Penthouse"/>
+        <span class="card-badge" style="background:var(--brown)">Venta</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Penthouse Premium Bocagrande</div>
+        <div class="card-location">📍 Bocagrande, Cartagena</div>
+        <div class="card-features">
+          <span class="feat">🛏 4 hab.</span>
+          <span class="feat">🚿 4 baños</span>
+          <span class="feat">📐 320 m²</span>
+          <span class="feat">🌊 Vista 360°</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">$2.800.000.000</div>
+          <button class="btn-ver">Ver detalles</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ SECTION: NOSOTROS ══════════ -->
+<div class="section" id="sec-nosotros">
+  <div class="nosotros-wrap">
+    <div class="nosotros-img">
+      <img src="https://images.unsplash.com/photo-1582407947304-fd86f28f8d8a?w=700&q=80" alt="Equipo NidoCálido"/>
+    </div>
+    <div class="nosotros-text">
+      <h2>Somos <span>NidoCálido</span> Inmobiliaria</h2>
+      <p>Desde 2010, NidoCálido ha sido la empresa inmobiliaria de mayor confianza en la Costa Caribe colombiana. Nos especializamos en conectar a familias y profesionales con el hogar de sus sueños, ya sea en arriendo o venta.</p>
+      <p>Contamos con un equipo de más de 45 asesores certificados, presencia en Barranquilla, Cartagena, Santa Marta y Valledupar, y un portafolio de más de 800 propiedades activas.</p>
+      <p>Nuestra misión es simple: <strong>hacer del proceso de encontrar hogar una experiencia cálida, transparente y sin complicaciones.</strong></p>
+      <div class="stats">
+        <div class="stat-box"><strong>+3.200</strong><span>Familias felices</span></div>
+        <div class="stat-box"><strong>+800</strong><span>Propiedades</span></div>
+        <div class="stat-box"><strong>14 años</strong><span>De experiencia</span></div>
+        <div class="stat-box"><strong>4 ciudades</strong><span>Cobertura</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <p>© 2025 <strong>NidoCálido Inmobiliaria</strong> — Todos los derechos reservados. Barranquilla, Colombia.</p>
+  <p style="margin-top:.4rem; font-size:.8rem;">📞 (+57) 301 234 5678 &nbsp;|&nbsp; ✉️ info@nidocalido.co</p>
+</footer>
+
+<!-- ══════════ FLOATING PAY BUTTON ══════════ -->
+<div class="pay-banner">
+  <button class="btn-pay-float" onclick="openPayment('Tu propiedad','Monto pendiente')">
+    💳 Pagar Cuota Arriendo
+  </button>
+</div>
+
+<!-- ══════════ MODAL: PAGO ══════════ -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closePayment()">✕</button>
+    <h3>💳 Pagar Cuota</h3>
+    <p class="sub" id="paySubtitle">Completa el pago de tu arriendo de forma segura.</p>
+    <label>Nombre del titular</label>
+    <input type="text" placeholder="Ej: Juan Pérez García"/>
+    <label>Número de tarjeta</label>
+    <input type="text" placeholder="•••• •••• •••• ••••" maxlength="19"/>
+    <div class="row2">
+      <div>
+        <label>Vencimiento</label>
+        <input type="text" placeholder="MM/AA" maxlength="5"/>
+      </div>
+      <div>
+        <label>CVV</label>
+        <input type="text" placeholder="•••" maxlength="3"/>
+      </div>
+    </div>
+    <label>Valor a pagar</label>
+    <input type="text" id="payAmount" readonly/>
+    <button class="btn-pay" onclick="confirmPayment()">Confirmar Pago Seguro 🔒</button>
+  </div>
+</div>
+
+<!-- ══════════ MODAL: LOGIN ══════════ -->
+<div class="modal-overlay" id="loginModal">
+  <div class="login-modal">
+    <button class="modal-close" onclick="closeLogin()">✕</button>
+    <div class="login-logo">🏠 NidoCálido</div>
+    <p class="sub">Accede a tu cuenta para gestionar tus propiedades</p>
+    <label>Correo electrónico</label>
+    <input type="email" placeholder="tucorreo@ejemplo.com"/>
+    <label>Contraseña</label>
+    <input type="password" placeholder="••••••••"/>
+    <button class="btn-pay" onclick="closeLogin()">Ingresar</button>
+    <p style="text-align:center; margin-top:1rem; font-size:.85rem; color:var(--muted)">
+      ¿No tienes cuenta? <a href="#" style="color:var(--orange); font-weight:700;">Regístrate</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  function showTab(tab) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('sec-' + tab).classList.add('active');
+    document.getElementById('tabBtn-' + tab).classList.add('active');
+    const nl = document.getElementById('tab-link-' + tab);
+    if (nl) nl.classList.add('active');
+  }
+
+  function openPayment(property, amount) {
+    document.getElementById('paySubtitle').textContent = 'Pago de arriendo: ' + property;
+    document.getElementById('payAmount').value = amount;
+    document.getElementById('payModal').classList.add('open');
+  }
+  function closePayment() {
+    document.getElementById('payModal').classList.remove('open');
+  }
+  function confirmPayment() {
+    closePayment();
+    alert('✅ ¡Pago procesado exitosamente! Recibirás un comprobante en tu correo.');
+  }
+
+  function openLogin() {
+    document.getElementById('loginModal').classList.add('open');
+  }
+  function closeLogin() {
+    document.getElementById('loginModal').classList.remove('open');
+  }
+
+  // Close modals on overlay click
+  document.getElementById('payModal').addEventListener('click', function(e) {
+    if (e.target === this) closePayment();
+  });
+  document.getElementById('loginModal').addEventListener('click', function(e) {
+    if (e.target === this) closeLogin();
+  });
+</script>
+</body>
+</html>
